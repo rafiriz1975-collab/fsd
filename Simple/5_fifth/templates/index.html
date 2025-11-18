@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language & Visit Counter</title>
+    <style>
+        body{font-family:Arial;max-width:600px;margin:50px auto;padding:20px}
+        a{display:inline-block;margin:5px;padding:10px;background:#007bff;color:white;text-decoration:none;border-radius:5px}
+        a:hover{background:#0056b3}
+    </style>
+</head>
+<body>
+    <h1>Welcome!</h1>
+    
+    <div style="border:1px solid #ddd;padding:20px;margin:20px 0;border-radius:5px">
+        <h2>Visit Counter</h2>
+        <p>You have visited this website <strong>{{ visits }}</strong> times.</p>
+        <a href="/reset">Reset Counter</a>
+    </div>
+    
+    <div style="border:1px solid #ddd;padding:20px;margin:20px 0;border-radius:5px">
+        <h2>Language Preference</h2>
+        {% if user_language %}
+            <p>Your selected language is: <strong>{{ user_language }}</strong></p>
+        {% else %}
+            <p>No language selected yet.</p>
+        {% endif %}
+        <a href="/set_language/English">English</a>
+        <a href="/set_language/Hindi">Hindi</a>
+        <a href="/set_language/Spanish">Spanish</a>
+    </div>
+</body>
+</html>

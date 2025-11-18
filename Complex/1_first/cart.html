@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+  <h1>Simple Add to Cart Example</h1>
+
+  <div class="product">
+    <h3>Apple</h3>
+    <p>Price: ₹50</p>
+    <button onclick="addToCart('Apple', 50)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <h3>Banana</h3>
+    <p>Price: ₹20</p>
+    <button onclick="addToCart('Banana', 20)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <h3>Mango</h3>
+    <p>Price: ₹80</p>
+    <button onclick="addToCart('Mango', 80)">Add to Cart</button>
+  </div>
+
+  <div id="cart">
+    <h2>🛒 Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+  </div>
+
+  
+
+</body>
+<script>
+  let total=0;
+  function addToCart(item,price){
+    const el=document.getElementById('cart-items');
+    const li=document.createElement('li');
+    li.textContent=`${item} ${price}`
+    
+    el.appendChild(li);
+    total+=price;
+    t=document.getElementById('total');
+    t.textContent=total;
+  }
+</script>
+</html>
