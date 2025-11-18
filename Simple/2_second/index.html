@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Registration Form</title>
+  <script>
+    function validate() {
+      let name = document.getElementById("username").value.trim();
+      let pass = document.getElementById("password").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phno").value.trim();
+      let address = document.getElementById("address").value.trim();
+
+      if (name === "" || name.length < 8) {
+        alert("Enter a valid username (min 8 characters)");
+        return false;
+      }
+      if (pass === "" || pass.length < 6) {
+        alert("Enter a valid password (min 6 characters)");
+        return false;
+      }
+      if (email === "" || !email.includes("@") || !email.includes(".")) {
+        alert("Enter a valid email address");
+        return false;
+      }
+      if (phone === "" || isNaN(phone) || phone.length != 10) {
+        alert("Enter a valid 10-digit phone number");
+        return false;
+      }
+      if (!document.querySelector('input[name="gen"]:checked')) {
+        alert("Please select gender");
+        return false;
+      }
+      if (!document.querySelector('input[name="lang"]:checked')) {
+        alert("Please select at least one language");
+        return false;
+      }
+      if (address === "") {
+        alert("Enter address");
+        return false;
+      }
+
+      alert("✅ Registration Successful!");
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <center>
+    <h2>Registration Form</h2>
+    <form onsubmit="return validate()">
+      <table cellpadding="5">
+        <tr><td>Username:</td><td><input type="text" id="username"></td></tr>
+        <tr><td>Password:</td><td><input type="password" id="password"></td></tr>
+        <tr><td>Email:</td><td><input type="text" id="email"></td></tr>
+        <tr><td>Phone:</td><td><input type="text" id="phno"></td></tr>
+        <tr>
+          <td>Gender:</td>
+          <td>
+            <input type="radio" name="gen" value="Male"> Male
+            <input type="radio" name="gen" value="Female"> Female
+          </td>
+        </tr>
+        <tr>
+          <td>Languages:</td>
+          <td>
+            <input type="checkbox" name="lang" value="English"> English<br>
+            <input type="checkbox" name="lang" value="Hindi"> Hindi<br>
+            <input type="checkbox" name="lang" value="Telugu"> Telugu<br>
+            <input type="checkbox" name="lang" value="Tamil"> Tamil
+          </td>
+        </tr>
+        <tr><td>Address:</td><td><textarea id="address" rows="3" cols="20"></textarea></td></tr>
+        <tr>
+          <td colspan="2" align="center">
+            <input type="submit" value="Register">
+            <input type="reset" value="Clear">
+          </td>
+        </tr>
+      </table>
+    </form>
+  </center>
+</body>
+</html>
